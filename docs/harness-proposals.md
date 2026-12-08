@@ -253,6 +253,23 @@ checkouts and 25 dirty-file hashes after labeling; all were preserved.
 This implements only local source refreshing and bootstrap guidance; HP-003's
 broader controlled rule-loading/write-enforcement proposal remains proposed.
 
+**Sandbox refresh evidence, 2026-12-07:** During a read-only product review,
+`.sandbox/update.py` fetched Mobile and Web but could not update their working
+copies. Both managed copies had existing `.git/index.lock` files, and Git
+reported that it could not create the lock. The local HEADs remained
+`458a570e02b2` (Mobile) and `52649a206934` (Web). The fetched revisions
+[`c96a6d283a12`](https://git.aimadev.space/platform/Enqo.Mobile/-/commit/c96a6d283a12e613d13aec4f6f48597ae80d3bbf)
+and [`8ce912cf519f`](https://git.aimadev.space/platform/Enqo.Platform.WebClient/-/commit/8ce912cf519f136c7ef4404385ca0ef892cba73f)
+were readable as Git objects. Rulla-design passed the refresh check. The lock
+files were preserved. Their ownership was not established.
+
+**Proposed refinement:** In the existing Sandbox status output, report the
+fetched and checked-out revisions separately when fetch succeeds and checkout
+fails. Acceptance requires a managed fixture with a pre-existing index lock
+to keep the lock and working files intact, report both revisions, and return
+a failed checkout status. The local updater remains the place for any future
+implementation.
+
 ## HP-004 — Resolve Mobile keyboard configuration
 
 **Status:** proposed. **Date:** 2026-10-12.
